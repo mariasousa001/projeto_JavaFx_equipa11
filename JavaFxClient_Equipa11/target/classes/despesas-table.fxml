@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="lp.JavaFxClient.controllers.DespesasController"
+      spacing="10"
+      style="-fx-padding: 10;">
+
+    <Label text="Lista de Despesas"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="table">
+        <columns>
+            <TableColumn fx:id="colId" text="ID"/>
+            <TableColumn fx:id="colValor" text="Valor"/>
+            <TableColumn fx:id="colData" text="Data"/>
+            <TableColumn fx:id="colDescricao" text="Descrição"/>
+        </columns>
+    </TableView>
+
+    <Button text="Atualizar" onAction="#onLoad"/>
+
+</VBox>

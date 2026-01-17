@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="lp.JavaFxClient.controllers.MainController">
+
+    <!-- ======= Top: Menu ======= -->
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="File">
+                    <MenuItem text="Logout" onAction="#onLogout"/>
+                    <MenuItem text="Exit" onAction="#onExit"/>
+                </Menu>
+
+                <Menu text="View">
+                    <MenuItem text="Despesas"   onAction="#showDespesasView"/>
+                    <MenuItem text="Categorias" onAction="#showCategoriasView"/>
+                    <MenuItem text="Dashboard"  onAction="#showDashboardView"/>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <!-- ======= Left: Sidebar ======= -->
+    <left>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Label text="Navigation" style="-fx-font-weight: bold;"/>
+
+            <Button text="Despesas"
+                    onAction="#showDespesasView"
+                    maxWidth="Infinity"/>
+
+            <Button text="Nova Despesa"
+                    onAction="#showNovaDespesaView"
+                    maxWidth="Infinity"/>
+
+            <Button text="Categorias"
+                    onAction="#showCategoriasView"
+                    maxWidth="Infinity"/>
+
+            <Button text="Dashboard"
+                    onAction="#showDashboardView"
+                    maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <!-- ======= Center: Conteúdo dinâmico ======= -->
+    <center>
+        <AnchorPane fx:id="contentPane"/>
+    </center>
+
+</BorderPane>

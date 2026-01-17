@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="lp.JavaFxClient.controllers.MenuController"
+      spacing="10"
+      style="-fx-padding: 10;">
+
+    <Label text="Menu"
+           style="-fx-font-weight: bold;"/>
+
+    <Button text="Despesas"
+            onAction="#showDespesas"
+            maxWidth="Infinity"/>
+
+    <Button text="Nova Despesa"
+            onAction="#showNovaDespesa"
+            maxWidth="Infinity"/>
+
+    <Button text="Categorias"
+            onAction="#showCategorias"
+            maxWidth="Infinity"/>
+
+    <Button text="Dashboard"
+            onAction="#showDashboard"
+            maxWidth="Infinity"/>
+
+    <Separator/>
+
+    <Button text="Logout"
+            onAction="#onLogout"
+            maxWidth="Infinity"/>
+</VBox>

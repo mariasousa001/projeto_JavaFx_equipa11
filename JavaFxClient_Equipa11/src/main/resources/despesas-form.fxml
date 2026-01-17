@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="lp.JavaFxClient.controllers.DespesaFormController"
+      spacing="12"
+      style="-fx-padding: 20;">
+
+    <Label text="Nova Despesa"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="txtValor" placeholderText="Valor"/>
+
+    <TextField fx:id="txtData" placeholderText="Data (YYYY-MM-DD)"/>
+
+    <TextField fx:id="txtDescricao" placeholderText="Descrição"/>
+
+    <TextField fx:id="txtMetodo" placeholderText="Método de pagamento"/>
+
+    <TextField fx:id="txtCategoriaId" placeholderText="ID da Categoria"/>
+
+    <TextField fx:id="txtUserId" placeholderText="ID do Utilizador"/>
+
+    <HBox spacing="10">
+        <Button text="Guardar" onAction="#onSave"/>
+        <Button text="Cancelar" onAction="#onCancel"/>
+    </HBox>
+
+</VBox>
