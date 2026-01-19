@@ -1,8 +1,6 @@
 package lp.JavaFxClient.models;
 
 
-import java.time.LocalDate;
-
 public class DespesaDTO {
     private Long id;
     private Double valor;

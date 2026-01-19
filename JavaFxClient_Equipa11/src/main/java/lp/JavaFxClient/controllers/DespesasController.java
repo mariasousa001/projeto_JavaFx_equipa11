@@ -27,12 +27,7 @@ public class DespesasController {
         colValor.setCellValueFactory(new PropertyValueFactory<>("valor"));
         colDescricao.setCellValueFactory(new PropertyValueFactory<>("descricao"));
         colData.setCellValueFactory(new PropertyValueFactory<>("data"));
-        loadDespesas();
-    }
 
-    // usado pelo botão "Atualizar"
-    @FXML
-    public void onLoad() {
         loadDespesas();
     }
 
@@ -43,46 +38,53 @@ public class DespesasController {
 
     private void loadDespesas() {
         try {
-            String json = api.get("/despesas");
+            Long userId = 1L; // 🔴 user fixo (para já)
 
-            if (json.startsWith("ERROR")) {
-                showError(json);
+            // ✅ ENDPOINT CORRETO
+            String json = api.get("/despesas/user/" + userId);
+
+            if (json == null || json.isBlank() || json.startsWith("ERROR")) {
+                showError("Resposta inválida da API:\n" + json);
                 return;
             }
 
             List<DespesaDTO> despesas =
                     mapper.readValue(json, new TypeReference<List<DespesaDTO>>() {});
+
             table.getItems().setAll(despesas);
 
         } catch (Exception e) {
-            showError("Erro ao carregar despesas: " + e.getMessage());
+            showError("Erro ao carregar despesas:\n" + e.getMessage());
         }
     }
 
-
     @FXML
     public void onAdd() {
-        showInfo("TODO", "Abrir despesa-form.fxml");
+        showInfo("Info", "Abrir despesa-form.fxml (por implementar)");
     }
 
     @FXML
     public void onDelete() {
         DespesaDTO d = table.getSelectionModel().getSelectedItem();
         if (d == null) {
-            showError("Select a despesa");
+            showError("Seleciona uma despesa primeiro");
             return;
         }
+
         api.delete("/despesas/" + d.getId());
         loadDespesas();
     }
 
     private void showError(String m) {
-        new Alert(Alert.AlertType.ERROR, m).showAndWait();
+        Alert a = new Alert(Alert.AlertType.ERROR, m);
+        a.setHeaderText(null);
+        a.showAndWait();
     }
 
     private void showInfo(String t, String m) {
         Alert a = new Alert(Alert.AlertType.INFORMATION, m);
         a.setTitle(t);
+        a.setHeaderText(null);
         a.showAndWait();
     }
 }

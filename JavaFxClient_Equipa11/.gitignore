@@ -1,0 +1,19 @@
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Maven
+target/
+
+# Java
+*.class
+
+# IntelliJ (caso algum colega use)
+.idea/
+*.iml
+out/
+
+# SO
+.DS_Store
+Thumbs.db

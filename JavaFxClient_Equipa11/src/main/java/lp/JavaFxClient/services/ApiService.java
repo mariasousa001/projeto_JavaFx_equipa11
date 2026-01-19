@@ -51,14 +51,10 @@ public class ApiService {
                     .DELETE()
                     .build();
 
-            String body = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
-            return body == null ? "" : body;
+            return client.send(request, HttpResponse.BodyHandlers.ofString()).body();
 
         } catch (Exception e) {
             return "ERROR: " + e.getMessage();
         }
     }
 }
-
-
-
