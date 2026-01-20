@@ -20,34 +20,40 @@ public class DespesaFormController {
     public void onSave() {
         try {
             String json = """
-                    {
-                      "valor": %s,
-                      "data": "%s",
-                      "descricao": "%s",
-                      "metodoPagamento": "%s",
-                      "utilizador": { "id": %s },
-                      "categoria": { "id": %s }
-                    }
-                    """.formatted(
+                {
+                  "valor": %s,
+                  "data": "%s",
+                  "descricao": "%s",
+                  "metodoPagamento": "%s",
+                  "utilizador": { "id": %s },
+                  "categoria": { "id": %s }
+                }
+                """.formatted(
                     txtValor.getText(),
                     txtData.getText(),
                     txtDescricao.getText(),
                     txtMetodo.getText(),
                     txtUserId.getText(),
                     txtCategoriaId.getText()
-            );
+                );
 
             String result = api.post("/despesas", json);
 
-            Alert a = new Alert(Alert.AlertType.INFORMATION,
-                    "Despesa criada com sucesso:\n" + result);
+            Alert a = new Alert(
+                    Alert.AlertType.INFORMATION,
+                    "Despesa criada com sucesso:\n" + result
+            );
+            a.setHeaderText(null);
             a.showAndWait();
 
             clearForm();
 
         } catch (Exception e) {
-            Alert a = new Alert(Alert.AlertType.ERROR,
-                    "Erro ao criar despesa: " + e.getMessage());
+            Alert a = new Alert(
+                    Alert.AlertType.ERROR,
+                    "Erro ao criar despesa:\n" + e.getMessage()
+            );
+            a.setHeaderText(null);
             a.showAndWait();
         }
     }

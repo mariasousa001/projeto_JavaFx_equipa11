@@ -15,6 +15,24 @@ public class LoginController {
     @FXML private PasswordField txtPassword;
 
     private final ApiService api = new ApiService();
+    
+    @FXML
+    public void onOpenRegisto() {
+        try {
+            Stage stage = (Stage) txtEmail.getScene().getWindow();
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/registo-view.fxml")
+            );
+
+            stage.setScene(new Scene(loader.load()));
+            stage.setTitle("Registo");
+
+        } catch (Exception e) {
+            showError("Erro ao abrir registo");
+        }
+    }
+
 
     @FXML
     public void onLogin() {
@@ -26,18 +44,19 @@ public class LoginController {
             return;
         }
 
-        String result = api.post(
-                "/users/login?email=" + email + "&password=" + password,
-                null
-        );
+        try {
+            String result = api.get(
+                    "/users/login?email=" + email + "&password=" + password
+            );
 
-        if (result.startsWith("ERROR")) {
-            showError(result);
-            return;
+            // se chegou aqui, login OK
+            openMainView();
+
+        } catch (Exception e) {
+            showError("Login inválido.");
         }
-
-        openMainView();
     }
+
 
     private void openMainView() {
         try {

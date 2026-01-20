@@ -12,17 +12,17 @@
     <Label text="Nova Despesa"
            style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
 
-    <TextField fx:id="txtValor" placeholderText="Valor"/>
+    <TextField fx:id="txtValor" promptText="Valor"/>
 
-    <TextField fx:id="txtData" placeholderText="Data (YYYY-MM-DD)"/>
+    <TextField fx:id="txtData" promptText="Data (YYYY-MM-DD)"/>
 
-    <TextField fx:id="txtDescricao" placeholderText="Descrição"/>
+    <TextField fx:id="txtDescricao" promptText="Descrição"/>
 
-    <TextField fx:id="txtMetodo" placeholderText="Método de pagamento"/>
+    <TextField fx:id="txtMetodo" promptText="Método de pagamento"/>
 
-    <TextField fx:id="txtCategoriaId" placeholderText="ID da Categoria"/>
+    <TextField fx:id="txtCategoriaId" promptText="ID da Categoria"/>
 
-    <TextField fx:id="txtUserId" placeholderText="ID do Utilizador"/>
+    <TextField fx:id="txtUserId" promptText="ID do Utilizador"/>
 
     <HBox spacing="10">
         <Button text="Guardar" onAction="#onSave"/>

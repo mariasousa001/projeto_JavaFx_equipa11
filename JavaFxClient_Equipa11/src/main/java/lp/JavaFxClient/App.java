@@ -11,18 +11,15 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/main-view.fxml")
+                getClass().getResource("/login-view.fxml")
         );
 
         Scene scene = new Scene(loader.load());
 
-        stage.setTitle("Gestão de Despesas - API Client");
+        stage.setTitle("Gestão de Despesas - Login");
         stage.setScene(scene);
-
-        // Tamanho da janela (como no modelo do professor)
-        stage.setWidth(500);
-        stage.setHeight(400);
-
+        stage.setWidth(400);
+        stage.setHeight(300);
         stage.show();
     }
 

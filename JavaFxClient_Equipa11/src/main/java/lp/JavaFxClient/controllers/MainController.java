@@ -7,12 +7,14 @@ import javafx.scene.control.Alert;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
+import java.net.URL;
+
 public class MainController {
 
     @FXML
     private AnchorPane contentPane;
 
-    // Ao arrancar a app mostra logo as despesas
+    // Ao arrancar a app
     @FXML
     public void initialize() {
         showDespesasView();
@@ -40,11 +42,18 @@ public class MainController {
         loadView("/dashboard.fxml");
     }
 
+
     // ============ MÉTODO CENTRAL ==============
 
     private void loadView(String fxmlPath) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            URL resource = getClass().getResource(fxmlPath);
+
+            if (resource == null) {
+                throw new RuntimeException("FXML não encontrado no classpath: " + fxmlPath);
+            }
+
+            FXMLLoader loader = new FXMLLoader(resource);
             Node view = loader.load();
 
             contentPane.getChildren().setAll(view);
@@ -64,6 +73,8 @@ public class MainController {
         }
     }
 
+
+
     // ================= MENU ===================
 
     @FXML
@@ -73,8 +84,6 @@ public class MainController {
         alert.setHeaderText(null);
         alert.setContentText("Logout efetuado com sucesso.");
         alert.showAndWait();
-
-        // mais tarde: voltar ao login.fxml
     }
 
     @FXML

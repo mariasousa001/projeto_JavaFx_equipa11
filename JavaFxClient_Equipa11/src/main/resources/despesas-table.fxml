@@ -20,6 +20,7 @@
         </columns>
     </TableView>
 
-    <Button text="Atualizar" onAction="#onLoad"/>
+    <!-- 🔴 NOME CORRETO DO MÉTODO -->
+    <Button text="Atualizar" onAction="#onRefresh"/>
 
 </VBox>

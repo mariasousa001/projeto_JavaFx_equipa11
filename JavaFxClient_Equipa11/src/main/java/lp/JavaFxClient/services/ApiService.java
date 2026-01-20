@@ -17,7 +17,14 @@ public class ApiService {
                     .GET()
                     .build();
 
-            return client.send(request, HttpResponse.BodyHandlers.ofString()).body();
+            HttpResponse<String> response =
+                    client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() >= 200 && response.statusCode() < 300) {
+                return response.body();
+            }
+
+            return "ERROR: status " + response.statusCode();
 
         } catch (Exception e) {
             return "ERROR: " + e.getMessage();
@@ -26,18 +33,20 @@ public class ApiService {
 
     public String post(String path, String json) {
         try {
-            HttpRequest.BodyPublisher body =
-                    (json == null || json.isEmpty())
-                            ? HttpRequest.BodyPublishers.noBody()
-                            : HttpRequest.BodyPublishers.ofString(json);
-
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(BASE_URL + path))
                     .header("Content-Type", "application/json")
-                    .POST(body)
+                    .POST(HttpRequest.BodyPublishers.ofString(json))
                     .build();
 
-            return client.send(request, HttpResponse.BodyHandlers.ofString()).body();
+            HttpResponse<String> response =
+                    client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() >= 200 && response.statusCode() < 300) {
+                return response.body();
+            }
+
+            return "ERROR: status " + response.statusCode();
 
         } catch (Exception e) {
             return "ERROR: " + e.getMessage();
@@ -51,7 +60,14 @@ public class ApiService {
                     .DELETE()
                     .build();
 
-            return client.send(request, HttpResponse.BodyHandlers.ofString()).body();
+            HttpResponse<String> response =
+                    client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() >= 200 && response.statusCode() < 300) {
+                return "OK";
+            }
+
+            return "ERROR: status " + response.statusCode();
 
         } catch (Exception e) {
             return "ERROR: " + e.getMessage();

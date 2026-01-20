@@ -35,66 +35,54 @@ public class CategoriasController {
         try {
             String json = api.get("/categories");
 
-            if (json.startsWith("ERROR")) {
-                showError(json);
-                return;
-            }
-
             List<CategoriaDTO> categorias =
                     mapper.readValue(json, new TypeReference<List<CategoriaDTO>>() {});
 
             table.getItems().setAll(categorias);
 
         } catch (Exception e) {
-            showError("Error loading categories: " + e.getMessage());
+            showError("Erro ao carregar categorias:\n" + e.getMessage());
         }
     }
 
     @FXML
     public void onAdd() {
-        showInfo("TODO", "Abrir formulário para criar categoria (categoria-form.fxml)");
+        showInfo("Info", "Adicionar categoria (por implementar)");
     }
 
     @FXML
     public void onEdit() {
-        CategoriaDTO selected = table.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            showError("Select a category first.");
+        CategoriaDTO c = table.getSelectionModel().getSelectedItem();
+        if (c == null) {
+            showError("Seleciona uma categoria primeiro");
             return;
         }
 
-        showInfo("TODO", "Abrir formulário para editar categoria: " + selected.getNome());
+        showInfo("Editar", "Editar categoria:\nID=" + c.getId() + "\nNome=" + c.getNome());
     }
 
     @FXML
     public void onDelete() {
-        CategoriaDTO selected = table.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            showError("Select a category first.");
+        CategoriaDTO c = table.getSelectionModel().getSelectedItem();
+        if (c == null) {
+            showError("Seleciona uma categoria primeiro");
             return;
         }
 
-        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
-                "Delete category " + selected.getNome() + "?",
-                ButtonType.YES, ButtonType.NO);
-
-        confirm.showAndWait();
-        if (confirm.getResult() != ButtonType.YES) return;
-
-        String result = api.delete("/categories/" + selected.getId());
-        showInfo("Delete result", result);
+        api.delete("/categories/" + c.getId() + "?role=ADMIN");
         loadCategorias();
     }
 
-    private void showError(String msg) {
-        Alert a = new Alert(Alert.AlertType.ERROR, msg);
+    private void showError(String m) {
+        Alert a = new Alert(Alert.AlertType.ERROR, m);
+        a.setHeaderText(null);
         a.showAndWait();
     }
 
-    private void showInfo(String title, String msg) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION, msg);
-        a.setTitle(title);
+    private void showInfo(String t, String m) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION, m);
+        a.setTitle(t);
+        a.setHeaderText(null);
         a.showAndWait();
     }
 }
-

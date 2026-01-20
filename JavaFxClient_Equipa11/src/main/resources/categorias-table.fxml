@@ -25,8 +25,6 @@
     <HBox spacing="10">
         <Button text="Atualizar" onAction="#onRefresh"/>
         <Button text="Adicionar" onAction="#onAdd"/>
-        <Button text="Editar"    onAction="#onEdit"/>
-        <Button text="Eliminar"  onAction="#onDelete"/>
     </HBox>
 
 </VBox>

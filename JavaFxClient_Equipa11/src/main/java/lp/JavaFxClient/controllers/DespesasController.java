@@ -38,18 +38,24 @@ public class DespesasController {
 
     private void loadDespesas() {
         try {
-            Long userId = 1L; // 🔴 user fixo (para já)
+            Long userId = 1L;
 
-            // ✅ ENDPOINT CORRETO
-            String json = api.get("/despesas/user/" + userId);
+            String response = api.get("/despesas/user/" + userId);
 
-            if (json == null || json.isBlank() || json.startsWith("ERROR")) {
-                showError("Resposta inválida da API:\n" + json);
+            // 🔴 A API devolveu erro (texto simples)
+            if (response == null || response.isBlank()) {
+                showError("Resposta vazia da API");
                 return;
             }
 
+            if (response.startsWith("ERROR")) {
+                showError("Erro da API:\n" + response);
+                return;
+            }
+
+            // ✅ Agora sim, sabemos que é JSON válido
             List<DespesaDTO> despesas =
-                    mapper.readValue(json, new TypeReference<List<DespesaDTO>>() {});
+                    mapper.readValue(response, new TypeReference<List<DespesaDTO>>() {});
 
             table.getItems().setAll(despesas);
 
@@ -57,34 +63,22 @@ public class DespesasController {
             showError("Erro ao carregar despesas:\n" + e.getMessage());
         }
     }
-
-    @FXML
-    public void onAdd() {
-        showInfo("Info", "Abrir despesa-form.fxml (por implementar)");
+    
+    private void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Erro");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
-    @FXML
-    public void onDelete() {
-        DespesaDTO d = table.getSelectionModel().getSelectedItem();
-        if (d == null) {
-            showError("Seleciona uma despesa primeiro");
-            return;
-        }
-
-        api.delete("/despesas/" + d.getId());
-        loadDespesas();
+    private void showInfo(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
-    private void showError(String m) {
-        Alert a = new Alert(Alert.AlertType.ERROR, m);
-        a.setHeaderText(null);
-        a.showAndWait();
-    }
 
-    private void showInfo(String t, String m) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION, m);
-        a.setTitle(t);
-        a.setHeaderText(null);
-        a.showAndWait();
-    }
 }
