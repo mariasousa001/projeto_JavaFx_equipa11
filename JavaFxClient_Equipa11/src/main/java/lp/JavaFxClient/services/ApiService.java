@@ -218,35 +218,42 @@ public class ApiService {
     }
     
     public CategoriaDTO createCategoria(CategoriaDTO categoria) {
-        String path = "/categories";
+    String path = "/categories";
+    System.out.println("\n=== CREATE CATEGORY ===");
+    
+    try {
+        String jsonBody = objectMapper.writeValueAsString(categoria);
         
-        System.out.println("\n=== CREATE CATEGORY ===");
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + path))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         
-        try {
-            String jsonBody = objectMapper.writeValueAsString(categoria);
-            
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(BASE_URL + path))
-                    .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
-                    .build();
+        System.out.println("Status: " + response.statusCode());
 
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            
-            System.out.println("Status: " + response.statusCode());
-
-            if (response.statusCode() >= 200 && response.statusCode() < 300) {
-                CategoriaDTO created = objectMapper.readValue(response.body(), CategoriaDTO.class);
-                System.out.println("✅ Category created");
-                return created;
-            }
-            throw new RuntimeException("Erro ao criar categoria");
-
-        } catch (Exception e) {
-            System.err.println("❌ Error: " + e.getMessage());
-            throw new RuntimeException("Erro ao criar categoria: " + e.getMessage());
+        // SE CORREU BEM (200-299)
+        if (response.statusCode() >= 200 && response.statusCode() < 300) {
+            CategoriaDTO created = objectMapper.readValue(response.body(), CategoriaDTO.class);
+            System.out.println("✅ Categoria criada!");
+            return created;
         }
+        
+        // SE CORREU MAL -> MOSTRAR O MOTIVO REAL
+        // O servidor costuma mandar uma mensagem de erro no corpo da resposta
+        throw new RuntimeException("Erro API (" + response.statusCode() + "): " + response.body());
+
+    } catch (RuntimeException e) {
+        // Se já é um erro de Runtime (lançado acima), deixa passar
+        throw e;
+    } catch (Exception e) {
+        // Se for erro de ligação ou JSON
+        System.err.println("❌ Erro: " + e.getMessage());
+        throw new RuntimeException("Falha na ligação: " + e.getMessage());
     }
+}
     
     public void updateCategoria(Long id, CategoriaDTO categoria) {
         String path = "/categories/" + id;
