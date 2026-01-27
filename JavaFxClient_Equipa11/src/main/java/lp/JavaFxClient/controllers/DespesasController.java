@@ -1,13 +1,13 @@
 package lp.JavaFxClient.controllers;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import javafx.beans.property.SimpleStringProperty; // Importante para a Categoria
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import lp.JavaFxClient.models.DespesaDTO;
 import lp.JavaFxClient.services.ApiService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class DespesasController {
@@ -15,18 +15,34 @@ public class DespesasController {
     @FXML private TableView<DespesaDTO> table;
     @FXML private TableColumn<DespesaDTO, Long> colId;
     @FXML private TableColumn<DespesaDTO, Double> colValor;
-    @FXML private TableColumn<DespesaDTO, String> colDescricao;
-    @FXML private TableColumn<DespesaDTO, String> colData;
+    @FXML private TableColumn<DespesaDTO, LocalDate> colData;
+    
+    // Novas colunas (repara nos tipos)
+    @FXML private TableColumn<DespesaDTO, String> colCategoria;
+    @FXML private TableColumn<DespesaDTO, String> colMetodo;
 
     private final ApiService api = new ApiService();
-    private final ObjectMapper mapper = new ObjectMapper();
 
     @FXML
     public void initialize() {
+        // Colunas simples (Valor, Data, ID)
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colValor.setCellValueFactory(new PropertyValueFactory<>("valor"));
-        colDescricao.setCellValueFactory(new PropertyValueFactory<>("descricao"));
         colData.setCellValueFactory(new PropertyValueFactory<>("data"));
+        
+        // Coluna Método de Pagamento (texto simples)
+        colMetodo.setCellValueFactory(new PropertyValueFactory<>("metodoPagamento"));
+
+        // --- COLUNA CATEGORIA (ESPECIAL) ---
+        // Como a Categoria é um objeto, temos de entrar nele e pegar no Nome
+        colCategoria.setCellValueFactory(cellData -> {
+            if (cellData.getValue().getCategoria() != null) {
+                // Mostra o nome da categoria
+                return new SimpleStringProperty(cellData.getValue().getCategoria().getNome());
+            } else {
+                return new SimpleStringProperty("Sem Categoria");
+            }
+        });
 
         loadDespesas();
     }
@@ -39,24 +55,7 @@ public class DespesasController {
     private void loadDespesas() {
         try {
             Long userId = 1L;
-
-            String response = api.get("/despesas/user/" + userId);
-
-            // 🔴 A API devolveu erro (texto simples)
-            if (response == null || response.isBlank()) {
-                showError("Resposta vazia da API");
-                return;
-            }
-
-            if (response.startsWith("ERROR")) {
-                showError("Erro da API:\n" + response);
-                return;
-            }
-
-            // ✅ Agora sim, sabemos que é JSON válido
-            List<DespesaDTO> despesas =
-                    mapper.readValue(response, new TypeReference<List<DespesaDTO>>() {});
-
+            List<DespesaDTO> despesas = api.getDespesasByUser(userId);
             table.getItems().setAll(despesas);
 
         } catch (Exception e) {
@@ -71,14 +70,4 @@ public class DespesasController {
         alert.setContentText(message);
         alert.showAndWait();
     }
-
-    private void showInfo(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
-
-
 }

@@ -14,13 +14,14 @@
     <TableView fx:id="table">
         <columns>
             <TableColumn fx:id="colId" text="ID"/>
-            <TableColumn fx:id="colValor" text="Valor"/>
+            <TableColumn fx:id="colValor" text="Valor (€)"/>
             <TableColumn fx:id="colData" text="Data"/>
-            <TableColumn fx:id="colDescricao" text="Descrição"/>
+            
+            <TableColumn fx:id="colCategoria" text="Categoria"/>
+            <TableColumn fx:id="colMetodo" text="Método Pagamento"/>
         </columns>
     </TableView>
 
-    <!-- 🔴 NOME CORRETO DO MÉTODO -->
     <Button text="Atualizar" onAction="#onRefresh"/>
 
 </VBox>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.control.*?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
@@ -12,21 +11,17 @@
     <Label text="Nova Despesa"
            style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
 
-    <TextField fx:id="txtValor" promptText="Valor"/>
+    <TextField fx:id="txtValor" promptText="Valor (€)"/>
 
-    <TextField fx:id="txtData" promptText="Data (YYYY-MM-DD)"/>
-
-    <TextField fx:id="txtDescricao" promptText="Descrição"/>
+    <TextField fx:id="txtData" promptText="Data (AAAA-MM-DD)"/>
 
     <TextField fx:id="txtMetodo" promptText="Método de pagamento"/>
 
-    <TextField fx:id="txtCategoriaId" promptText="ID da Categoria"/>
+    <TextField fx:id="txtCategoriaNome" promptText="Nome da Categoria (ex: Alimentação)"/>
 
-    <TextField fx:id="txtUserId" promptText="ID do Utilizador"/>
-
-    <HBox spacing="10">
-        <Button text="Guardar" onAction="#onSave"/>
-        <Button text="Cancelar" onAction="#onCancel"/>
-    </HBox>
+    <Button text="Enviar Despesa" 
+            onAction="#onSave" 
+            maxWidth="Infinity" 
+            style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
 
 </VBox>
