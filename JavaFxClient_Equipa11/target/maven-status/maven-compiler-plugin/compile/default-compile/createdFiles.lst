@@ -1,0 +1,15 @@
+lp\JavaFxClient\controllers\DespesasController.class
+lp\JavaFxClient\controllers\MainController.class
+lp\JavaFxClient\App.class
+lp\JavaFxClient\controllers\CategoriasController$1.class
+lp\JavaFxClient\controllers\DashboardController.class
+lp\JavaFxClient\controllers\RegistoController.class
+lp\JavaFxClient\services\ApiService.class
+lp\JavaFxClient\controllers\CategoriasController.class
+lp\JavaFxClient\controllers\LoginController.class
+lp\JavaFxClient\controllers\DespesaFormController.class
+lp\JavaFxClient\controllers\DespesasController$1.class
+lp\JavaFxClient\models\UserDTO.class
+lp\JavaFxClient\models\CategoriaDTO.class
+lp\JavaFxClient\models\DespesaDTO.class
+lp\JavaFxClient\controllers\MenuController.class

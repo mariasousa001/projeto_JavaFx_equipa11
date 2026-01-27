@@ -1,6 +1,9 @@
+
 package lp.JavaFxClient.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class CategoriaDTO {
 
     private Long id;
@@ -13,4 +16,5 @@ public class CategoriaDTO {
 
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
+
 }

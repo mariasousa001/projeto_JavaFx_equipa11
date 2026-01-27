@@ -27,18 +27,31 @@ public class DashboardController {
     }
 
     private void loadDashboard() {
-        try {
-            // Exemplos de endpoints (ajusta se necessário)
-            String total = api.get("/despesas/total");
-            String count = api.get("/despesas/count");
+    try {
+        long userId = 1L; 
+        long categoriaId = 1L;
 
-            lblTotal.setText("Total gasto: " + total);
-            lblNumDespesas.setText("Número de despesas: " + count);
+        // CORREÇÃO: Removemos o "/api" inicial porque o ApiService já o tem!
+        // Antes: "/api/despesas/total?..."
+        // Agora: "/despesas/total?..."
+        String pathTotal = "/despesas/total?userId=" + userId + "&categoriaId=" + categoriaId;
+        
+        String totalResponse = api.get(pathTotal);
+        lblTotal.setText("Total gasto: " + totalResponse + "€");
 
-        } catch (Exception e) {
-            Alert a = new Alert(Alert.AlertType.ERROR,
-                    "Erro ao carregar dashboard: " + e.getMessage());
-            a.showAndWait();
+        // CORREÇÃO: Removemos o "/api" inicial aqui também
+        // Antes: "/api/despesas/user/..."
+        // Agora: "/despesas/user/..."
+        String listaJson = api.get("/despesas/user/" + userId);
+        
+        if (!listaJson.startsWith("ERROR:")) {
+            com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+            java.util.List<?> lista = mapper.readValue(listaJson, java.util.List.class);
+            lblNumDespesas.setText("Número de despesas: " + lista.size());
         }
+
+    } catch (Exception e) {
+        lblNumDespesas.setText("Erro.");
     }
+}
 }
