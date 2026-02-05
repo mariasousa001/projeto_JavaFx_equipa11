@@ -17,21 +17,22 @@ public class LoginController {
     private final ApiService api = new ApiService();
     
     @FXML
-    public void onOpenRegisto() {
-        try {
-            Stage stage = (Stage) txtEmail.getScene().getWindow();
+public void onOpenRegisto() {
+    try {
+        Stage stage = (Stage) txtEmail.getScene().getWindow();
 
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/registo-view.fxml")
-            );
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/registo-view.fxml")
+        );
 
-            stage.setScene(new Scene(loader.load()));
-            stage.setTitle("Registo");
+        stage.setScene(new Scene(loader.load()));
+        stage.setTitle("Registo");
 
-        } catch (Exception e) {
-            showError("Erro ao abrir registo");
-        }
+    } catch (Exception e) {
+        e.printStackTrace(); // ← Ver erro completo na consola
+        showError("Erro ao abrir registo: " + e.getMessage());
     }
+}
 
 
     @FXML

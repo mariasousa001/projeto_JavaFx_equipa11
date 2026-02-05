@@ -1,13 +1,15 @@
 package lp.JavaFxClient.controllers;
 
+import java.net.URL;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-
-import java.net.URL;
 
 public class MainController {
 
@@ -76,15 +78,27 @@ public class MainController {
 
 
     // ================= MENU ===================
-
-    @FXML
-    public void onLogout() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Logout");
-        alert.setHeaderText(null);
-        alert.setContentText("Logout efetuado com sucesso.");
-        alert.showAndWait();
+@FXML
+public void onLogout() {
+    try {
+        // Carregar a tela de login
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/login-view.fxml"));
+        Parent loginView = loader.load();
+        
+        // Obter o Stage atual e trocar a cena
+        Stage stage = (Stage) contentPane.getScene().getWindow();
+        Scene scene = new Scene(loginView);
+        stage.setScene(scene);
+        stage.setTitle("Login");
+        stage.show();
+        
+    } catch (Exception e) {
+        e.printStackTrace();
+        Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+        errorAlert.setContentText("Erro ao fazer logout: " + e.getMessage());
+        errorAlert.showAndWait();
     }
+}
 
     @FXML
     public void onExit() {

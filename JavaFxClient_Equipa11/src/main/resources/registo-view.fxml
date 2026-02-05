@@ -14,6 +14,8 @@
     <TextField fx:id="txtNome" promptText="Nome"/>
     <TextField fx:id="txtEmail" promptText="Email"/>
     <PasswordField fx:id="txtPassword" promptText="Password"/>
+    
+    <ComboBox fx:id="cargoComboBox" promptText="Selecione o cargo" prefWidth="300"/>
 
     <Button text="Registar" onAction="#onRegistar"/>
     <Button text="Voltar ao Login" onAction="#onVoltar"/>

@@ -3,7 +3,10 @@ package lp.JavaFxClient.controllers;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import lp.JavaFxClient.services.ApiService;
 
@@ -12,14 +15,25 @@ public class RegistoController {
     @FXML private TextField txtNome;
     @FXML private TextField txtEmail;
     @FXML private PasswordField txtPassword;
+    @FXML private ComboBox<String> cargoComboBox;
 
     private final ApiService api = new ApiService();
+
+    @FXML
+public void initialize() {
+    // Adicionar opções ao ComboBox
+    if (cargoComboBox != null) {
+        cargoComboBox.getItems().addAll("User", "Admin");
+        cargoComboBox.setValue("User"); // Definir padrão
+    }
+}
 
     @FXML
     public void onRegistar() {
         if (txtNome.getText().isBlank() ||
             txtEmail.getText().isBlank() ||
-            txtPassword.getText().isBlank()) {
+            txtPassword.getText().isBlank() ||
+            cargoComboBox.getValue() == null) {
 
             showError("Preenche todos os campos");
             return;
@@ -29,12 +43,14 @@ public class RegistoController {
         {
           "nome": "%s",
           "email": "%s",
-          "password": "%s"
+          "password": "%s",
+          "cargo": "%s"
         }
         """.formatted(
                 txtNome.getText(),
                 txtEmail.getText(),
-                txtPassword.getText()
+                txtPassword.getText(),
+                cargoComboBox.getValue()
         );
 
         try {

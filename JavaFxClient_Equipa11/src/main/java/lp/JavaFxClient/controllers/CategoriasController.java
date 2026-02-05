@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import lp.JavaFxClient.models.CategoriaDTO;
+import lp.JavaFxClient.models.UserDTO;
 import lp.JavaFxClient.services.ApiService;
 
 import java.util.List;
@@ -38,27 +39,37 @@ public class CategoriasController {
     }
 
     @FXML
-    public void onAdd() {
-        // 1. Ler o texto
-        String nome = txtNovaCategoria.getText();
+public void onAdd() {
+    String nome = txtNovaCategoria.getText();
 
-        if (nome == null || nome.trim().isEmpty()) {
-            new Alert(Alert.AlertType.WARNING, "Escreva um nome primeiro!").showAndWait();
-            return;
-        }
-
-        try {
-            // 2. Criar a categoria
-            CategoriaDTO nova = new CategoriaDTO();
-            nova.setNome(nome);
-            api.createCategoria(nova);
-
-            // 3. Limpar a caixa e atualizar a tabela
-            txtNovaCategoria.clear();
-            onRefresh(); 
-
-        } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR, "Erro ao criar: " + e.getMessage()).showAndWait();
-        }
+    if (nome == null || nome.trim().isEmpty()) {
+        new Alert(Alert.AlertType.WARNING, "Escreva um nome primeiro!").showAndWait();
+        return;
     }
+
+    // ✅ VERIFICAR SE É ADMIN
+    UserDTO currentUser = api.getCurrentUser();
+    
+    if (currentUser == null) {
+        new Alert(Alert.AlertType.ERROR, "Faça login primeiro!").showAndWait();
+        return;
+    }
+    
+    if (!"Admin".equalsIgnoreCase(currentUser.getRole())) {
+        new Alert(Alert.AlertType.WARNING, "Apenas administradores podem criar categorias!").showAndWait();
+        return;
+    }
+
+    try {
+        CategoriaDTO nova = new CategoriaDTO();
+        nova.setNome(nome);
+        api.createCategoria(nova);
+
+        txtNovaCategoria.clear();
+        onRefresh(); 
+
+    } catch (Exception e) {
+        new Alert(Alert.AlertType.ERROR, "Erro ao criar: " + e.getMessage()).showAndWait();
+    }
+}
 }

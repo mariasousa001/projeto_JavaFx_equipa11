@@ -29,6 +29,22 @@ public class ApiService {
         System.out.println("=== API SERVICE INITIALIZED ===");
         System.out.println("Base URL: " + BASE_URL);
     }
+    private UserDTO currentUser = null;
+    // ==================== GESTÃO DE SESSÃO ====================
+
+public void setCurrentUser(UserDTO user) {
+    this.currentUser = user;
+    System.out.println("✅ User logado: " + user.getName() + " - Role: " + user.getRole());
+}
+
+public UserDTO getCurrentUser() {
+    return this.currentUser;
+}
+
+public void clearCurrentUser() {
+    this.currentUser = null;
+    System.out.println("🔓 Sessão limpa");
+}
 
     // ==================== MÉTODOS GENÉRICOS (manter compatibilidade) ====================
     
@@ -218,11 +234,22 @@ public class ApiService {
     }
     
     public CategoriaDTO createCategoria(CategoriaDTO categoria) {
-    String path = "/categories";
+    // Obter o role do utilizador logado
+    UserDTO user = this.getCurrentUser(); // ← MUDANÇA AQUI
+    
+    if (user == null) {
+        throw new RuntimeException("Nenhum utilizador autenticado!");
+    }
+    
+    String role = user.getRole();
+    String path = "/categories?role=" + role;
+    
     System.out.println("\n=== CREATE CATEGORY ===");
+    System.out.println("Role: " + role);
     
     try {
         String jsonBody = objectMapper.writeValueAsString(categoria);
+        System.out.println("JSON: " + jsonBody);
         
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + path))
@@ -233,83 +260,92 @@ public class ApiService {
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         
         System.out.println("Status: " + response.statusCode());
+        System.out.println("Response: " + response.body());
 
-        // SE CORREU BEM (200-299)
         if (response.statusCode() >= 200 && response.statusCode() < 300) {
             CategoriaDTO created = objectMapper.readValue(response.body(), CategoriaDTO.class);
             System.out.println("✅ Categoria criada!");
             return created;
         }
         
-        // SE CORREU MAL -> MOSTRAR O MOTIVO REAL
-        // O servidor costuma mandar uma mensagem de erro no corpo da resposta
         throw new RuntimeException("Erro API (" + response.statusCode() + "): " + response.body());
 
     } catch (RuntimeException e) {
-        // Se já é um erro de Runtime (lançado acima), deixa passar
         throw e;
     } catch (Exception e) {
-        // Se for erro de ligação ou JSON
         System.err.println("❌ Erro: " + e.getMessage());
         throw new RuntimeException("Falha na ligação: " + e.getMessage());
     }
 }
     
-    public void updateCategoria(Long id, CategoriaDTO categoria) {
-        String path = "/categories/" + id;
-        
-        System.out.println("\n=== UPDATE CATEGORY ===");
-        
-        try {
-            String jsonBody = objectMapper.writeValueAsString(categoria);
-            
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(BASE_URL + path))
-                    .header("Content-Type", "application/json")
-                    .PUT(HttpRequest.BodyPublishers.ofString(jsonBody))
-                    .build();
-
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            
-            System.out.println("Status: " + response.statusCode());
-
-            if (response.statusCode() < 200 || response.statusCode() >= 300) {
-                throw new RuntimeException("Erro ao atualizar categoria");
-            }
-            System.out.println("✅ Category updated");
-
-        } catch (Exception e) {
-            System.err.println("❌ Error: " + e.getMessage());
-            throw new RuntimeException("Erro ao atualizar: " + e.getMessage());
-        }
+   public void updateCategoria(Long id, CategoriaDTO categoria) {
+    UserDTO user = this.getCurrentUser(); // ← MUDANÇA AQUI
+    
+    if (user == null) {
+        throw new RuntimeException("Nenhum utilizador autenticado!");
     }
     
-    public void deleteCategoria(Long id) {
-        String path = "/categories/" + id;
+    String role = user.getRole();
+    String path = "/categories/" + id + "?role=" + role;
+    
+    System.out.println("\n=== UPDATE CATEGORY ===");
+    
+    try {
+        String jsonBody = objectMapper.writeValueAsString(categoria);
         
-        System.out.println("\n=== DELETE CATEGORY ===");
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + path))
+                .header("Content-Type", "application/json")
+                .PUT(HttpRequest.BodyPublishers.ofString(jsonBody))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         
-        try {
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(BASE_URL + path))
-                    .DELETE()
-                    .build();
+        System.out.println("Status: " + response.statusCode());
 
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            
-            System.out.println("Status: " + response.statusCode());
-
-            if (response.statusCode() < 200 || response.statusCode() >= 300) {
-                throw new RuntimeException("Erro ao eliminar categoria");
-            }
-            System.out.println("✅ Category deleted");
-
-        } catch (Exception e) {
-            System.err.println("❌ Error: " + e.getMessage());
-            throw new RuntimeException("Erro ao eliminar: " + e.getMessage());
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            throw new RuntimeException("Erro ao atualizar categoria: " + response.body());
         }
-    }
+        System.out.println("✅ Category updated");
 
+    } catch (Exception e) {
+        System.err.println("❌ Error: " + e.getMessage());
+        throw new RuntimeException("Erro ao atualizar: " + e.getMessage());
+    }
+}
+    
+    public void deleteCategoria(Long id) {
+    UserDTO user = this.getCurrentUser(); // ← MUDANÇA AQUI
+    
+    if (user == null) {
+        throw new RuntimeException("Nenhum utilizador autenticado!");
+    }
+    
+    String role = user.getRole();
+    String path = "/categories/" + id + "?role=" + role;
+    
+    System.out.println("\n=== DELETE CATEGORY ===");
+    
+    try {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + path))
+                .DELETE()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        
+        System.out.println("Status: " + response.statusCode());
+
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            throw new RuntimeException("Erro ao eliminar categoria: " + response.body());
+        }
+        System.out.println("✅ Category deleted");
+
+    } catch (Exception e) {
+        System.err.println("❌ Error: " + e.getMessage());
+        throw new RuntimeException("Erro ao eliminar: " + e.getMessage());
+    }
+}
     // ==================== DESPESA ENDPOINTS ====================
     
     public List<DespesaDTO> getDespesasByUser(Long userId) {
